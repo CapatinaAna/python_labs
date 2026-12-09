@@ -67,3 +67,18 @@ def ask_to_continue():
             return False
 
         print("Alegere invalidă, încearcă din nou.")
+
+def read_word(message):
+    """Cere un cuvânt format doar din litere, până când e valid."""
+    while True:
+        text = input(message).strip()
+
+        if not text:
+            print("Eroare: nu ai scris nimic. Încearcă din nou.")
+            continue
+
+        if not text.isalpha():
+            print("Eroare: cuvântul trebuie să conțină doar litere (fără cifre, spații sau simboluri). Încearcă din nou.")
+            continue
+
+        return text
