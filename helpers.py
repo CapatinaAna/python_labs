@@ -1,4 +1,5 @@
 import math
+import re
 
 
 def read_integer(message):
@@ -79,6 +80,133 @@ def read_word(message):
 
         if not text.isalpha():
             print("Eroare: cuvântul trebuie să conțină doar litere (fără cifre, spații sau simboluri). Încearcă din nou.")
+            continue
+
+        return text
+
+MAX_ITEMS = 10000  # câte elemente acceptăm într-o listă
+
+
+def split_items(text):
+    """Împarte textul după virgulă. Returnează None dacă o poziție e goală."""
+    items = [item.strip() for item in text.split(",")]
+
+    if "" in items:
+        return None
+
+    return items
+
+
+def read_integer_list(message):
+    """Cere numere întregi separate prin virgulă, până când lista e validă."""
+    while True:
+        text = input(message).strip()
+
+        if not text:
+            print("Eroare: nu ai scris nimic. Încearcă din nou.")
+            continue
+
+        items = split_items(text)
+
+        if items is None:
+            print("Eroare: ai o virgulă în plus sau un element gol (ex: '1,,2' sau '1, 2,'). Încearcă din nou.")
+            continue
+
+        if len(items) > MAX_ITEMS:
+            print(f"Eroare: poți introduce cel mult {MAX_ITEMS} elemente. Încearcă din nou.")
+            continue
+
+        numbers = []
+        valid = True
+
+        for item in items:
+            try:
+                numbers.append(int(item))
+            except ValueError:
+                print(f"Eroare: '{item}' nu este un număr întreg. Încearcă din nou.")
+                valid = False
+                break
+
+        if valid:
+            return numbers
+
+
+def parse_value(text):
+    """Transformă textul în int, apoi în float, altfel îl lasă text."""
+    try:
+        return int(text)
+    except ValueError:
+        pass
+
+    try:
+        number = float(text)
+        if math.isfinite(number):
+            return number
+    except ValueError:
+        pass
+
+    return text
+
+
+def read_values(message):
+    """Cere valori separate prin virgulă (numere sau text), până când sunt valide."""
+    while True:
+        text = input(message).strip()
+
+        if not text:
+            print("Eroare: nu ai scris nimic. Încearcă din nou.")
+            continue
+
+        items = split_items(text)
+
+        if items is None:
+            print("Eroare: ai o virgulă în plus sau un element gol (ex: '1,,2' sau '1, 2,'). Încearcă din nou.")
+            continue
+
+        if len(items) > MAX_ITEMS:
+            print(f"Eroare: poți introduce cel mult {MAX_ITEMS} elemente. Încearcă din nou.")
+            continue
+
+        return [parse_value(item) for item in items]
+
+
+def read_value(message):
+    """Cere o singură valoare (număr sau text), nevidă."""
+    while True:
+        text = input(message).strip()
+
+        if not text:
+            print("Eroare: nu ai scris nimic. Încearcă din nou.")
+            continue
+
+        return parse_value(text)
+
+MAX_TEXT_LENGTH = 10000
+
+# un cuvânt = litere/cifre, cu cratimă sau apostrof în interior (ex: "s-au")
+WORD_PATTERN = re.compile(r"\w+(?:[-']\w+)*")
+
+
+def tokenize(text):
+    """Returnează lista cuvintelor din text, cu litere mici și fără punctuație."""
+    return WORD_PATTERN.findall(text.lower())
+
+
+def read_text(message):
+    """Cere un text care conține cel puțin un cuvânt, până când e valid."""
+    while True:
+        text = input(message).strip()
+
+        if not text:
+            print("Eroare: nu ai scris nimic. Încearcă din nou.")
+            continue
+
+        if len(text) > MAX_TEXT_LENGTH:
+            print(f"Eroare: textul poate avea cel mult {MAX_TEXT_LENGTH} caractere. Încearcă din nou.")
+            continue
+
+        if not tokenize(text):
+            print("Eroare: textul trebuie să conțină cel puțin un cuvânt (nu doar semne de punctuație). Încearcă din nou.")
             continue
 
         return text
