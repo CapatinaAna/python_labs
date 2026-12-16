@@ -1,7 +1,4 @@
 from helpers import read_integer_in_range
-import maximumMinimum
-import tupleElementSearch
-import removeDuplicates
 
 
 def show_menu():
@@ -10,10 +7,10 @@ def show_menu():
     print("1. Maximul și minimul dintr-o listă")
     print("2. Căutare element într-un tuplu")
     print("3. Eliminare duplicate")
-    print("0. Ieșire")
+    print("0. Înapoi la meniul principal")
 
 
-def main():
+def run():
     while True:
         show_menu()
         choice = read_integer_in_range("Alege o opțiune: ", 0, 3)
@@ -26,12 +23,4 @@ def main():
             case 3:
                 removeDuplicates.run()
             case 0:
-                print("La revedere!")
                 break
-
-
-if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        print("\nProgram oprit. La revedere!")

@@ -1,7 +1,4 @@
 from helpers import read_integer_in_range
-import temperatureConverter
-import numberChecker
-import interestCalculator
 
 
 def show_menu():
@@ -10,10 +7,10 @@ def show_menu():
     print("1. Conversie Celsius -> Fahrenheit")
     print("2. Par sau impar")
     print("3. Calculator de dobândă")
-    print("0. Ieșire")
+    print("0. Înapoi la meniul principal")
 
 
-def main():
+def run():
     while True:
         show_menu()
         choice = read_integer_in_range("Alege o opțiune: ", 0, 3)
@@ -26,9 +23,4 @@ def main():
             case 3:
                 interestCalculator.run()
             case 0:
-                print("La revedere!")
                 break
-
-
-if __name__ == "__main__":
-    main()

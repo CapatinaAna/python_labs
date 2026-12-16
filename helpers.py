@@ -210,3 +210,18 @@ def read_text(message):
             continue
 
         return text
+
+def read_line(message):
+    """Cere o linie de text nevidă (orice caractere), până când e validă."""
+    while True:
+        text = input(message).strip()
+
+        if not text:
+            print("Eroare: nu ai scris nimic. Încearcă din nou.")
+            continue
+
+        if len(text) > MAX_TEXT_LENGTH:
+            print(f"Eroare: textul poate avea cel mult {MAX_TEXT_LENGTH} caractere. Încearcă din nou.")
+            continue
+
+        return text
